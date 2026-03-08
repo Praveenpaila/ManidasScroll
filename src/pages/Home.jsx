@@ -1,10 +1,14 @@
 import React from "react";
 import styles from "./Home.module.css";
 import assets from "../assets/assets";
-import { useNavigate } from "react-router-dom";
 
 const Home = () => {
-  const navigate = useNavigate();
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <>
@@ -28,7 +32,7 @@ const Home = () => {
           </p>
 
           <button
-            onClick={() => navigate("/contact-us")}
+            onClick={() => scrollToSection("contact")}
             className={styles.ctaButton}
           >
             Request a Quote
@@ -103,7 +107,7 @@ const Home = () => {
 
         <button
           className={styles.secondaryBtn}
-          onClick={() => navigate("/product")}
+          onClick={() => scrollToSection("products")}
         >
           View All Products
         </button>
@@ -122,7 +126,7 @@ const Home = () => {
       {/* FINAL CTA */}
       <section className={styles.ctaSection}>
         <h2>Looking for Reliable Poly Film Solutions?</h2>
-        <button onClick={() => navigate("/contact-us")}>
+        <button onClick={() => scrollToSection("contact")}>
           Contact Us Today
         </button>
       </section>

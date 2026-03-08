@@ -1,9 +1,13 @@
 import React from "react";
 import styles from "./Financial.module.css";
-import { useNavigate } from "react-router-dom";
 
 const Financial = () => {
-  const navigate = useNavigate();
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
   return (
     <div className={styles.financialPage}>
       {/* Header */}
@@ -66,13 +70,7 @@ const Financial = () => {
       {/* CTA */}
       <section className={styles.ctaSection}>
         <h2>Interested in Partnering With Us?</h2>
-        <button
-          onClick={() => {
-            navigate("/contact-us");
-          }}
-        >
-          Contact Us
-        </button>
+        <button onClick={() => scrollToSection("contact")}>Contact Us</button>
       </section>
     </div>
   );

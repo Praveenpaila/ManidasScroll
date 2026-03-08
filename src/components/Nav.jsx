@@ -1,11 +1,17 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
 import styles from "./Nav.module.css";
 import assets from "../assets/assets";
 
 const Nav = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef(null);
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setMenuOpen(false);
+  };
 
   // 👇 Close menu when clicking outside
   useEffect(() => {
@@ -31,36 +37,43 @@ const Nav = () => {
       <div className={styles.container} ref={navRef}>
         {/* LEFT SIDE */}
         <div className={styles.logo}>
-          <Link to="/">
+          <button
+            type="button"
+            className={styles.logoButton}
+            onClick={() => scrollToSection("home")}
+          >
             <img src={assets.products.logo} alt="" />
-          </Link>
+          </button>
         </div>
 
         {/* RIGHT SIDE */}
         <nav className={`${styles.navLinks} ${menuOpen ? styles.show : ""}`}>
-          <NavLink to="/" onClick={() => setMenuOpen(false)}>
+          <button type="button" onClick={() => scrollToSection("home")}>
             Home
-          </NavLink>
-          <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+          </button>
+          <button type="button" onClick={() => scrollToSection("about")}>
             About
-          </NavLink>
-          <NavLink to="/product" onClick={() => setMenuOpen(false)}>
+          </button>
+          <button type="button" onClick={() => scrollToSection("products")}>
             Products
-          </NavLink>
-          <NavLink to="/infrastructure" onClick={() => setMenuOpen(false)}>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection("infrastructure")}
+          >
             Infrastructure
-          </NavLink>
-          <NavLink to="/financial" onClick={() => setMenuOpen(false)}>
+          </button>
+          <button type="button" onClick={() => scrollToSection("financial")}>
             Financial
-          </NavLink>
+          </button>
 
-          <NavLink
-            to="/contact-us"
+          <button
+            type="button"
             className={styles.cta}
-            onClick={() => setMenuOpen(false)}
+            onClick={() => scrollToSection("contact")}
           >
             Contact Us
-          </NavLink>
+          </button>
         </nav>
 
         {/* HAMBURGER */}

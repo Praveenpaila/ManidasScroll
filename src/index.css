@@ -11,6 +11,10 @@ body {
   height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* optional global typography/base styles */
 body {
   font-family: Arial, sans-serif;

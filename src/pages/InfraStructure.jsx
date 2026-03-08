@@ -2,6 +2,13 @@ import React from "react";
 import styles from "./InfraStructure.module.css";
 
 const Infrastructure = () => {
+  const scrollToSection = (id) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className={styles.infrastructurePage}>
       {/* Header */}
@@ -77,7 +84,7 @@ const Infrastructure = () => {
       {/* CTA */}
       <section className={styles.ctaSection}>
         <h2>Interested in Our Manufacturing Capabilities?</h2>
-        <button>Contact Us</button>
+        <button onClick={() => scrollToSection("contact")}>Contact Us</button>
       </section>
     </div>
   );

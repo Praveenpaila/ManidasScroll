@@ -3,7 +3,6 @@ import styles from "./About.module.css";
 import { useSelector } from "react-redux";
 const About = () => {
   const videos = useSelector((state) => state.videos.videos) || {};
-  console.log(videos);
   return (
     <div className={styles.aboutPage}>
       {/* HERO */}
