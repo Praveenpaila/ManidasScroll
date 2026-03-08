@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import "./App.css";
 import About from "./pages/About";
@@ -9,7 +8,6 @@ import ContactUs from "./pages/ContactUs";
 import Products from "./pages/Products";
 import InfraStructure from "./pages/InfraStructure";
 import Financial from "./pages/Financial";
-import ScrollToTop from "./ScrollToTop";
 import { useDispatch } from "react-redux";
 import { setImages } from "./store/image";
 import { setVideos } from "./store/videos";
@@ -28,20 +26,29 @@ const App = () => {
   }, []);
   return (
     <div>
-      <Nav></Nav>
+      <Nav />
       <main>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/about" element={<About />}></Route>
-          <Route path="/contact-us" element={<ContactUs />}></Route>
-          <Route path="/product" element={<Products />}></Route>
-          <Route path="/infrastructure" element={<InfraStructure />}></Route>
-          <Route path="/financial" element={<Financial />}></Route>
-        </Routes>
+        <section id="home">
+          <Home />
+        </section>
+        <section id="about">
+          <About />
+        </section>
+        <section id="products">
+          <Products />
+        </section>
+        <section id="infrastructure">
+          <InfraStructure />
+        </section>
+        <section id="financial">
+          <Financial />
+        </section>
+        <section id="contact">
+          <ContactUs />
+        </section>
       </main>
       <div className="footer">
-        <Footer></Footer>
+        <Footer />
       </div>
     </div>
   );

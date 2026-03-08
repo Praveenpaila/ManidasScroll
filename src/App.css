@@ -1,6 +1,7 @@
 /* reset margins on main and footer so pages are consistent */
 main {
   margin: 0;
+  padding-top: 75px;
 }
 .footer {
   margin: 0;

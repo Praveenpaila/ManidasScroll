@@ -1,11 +1,10 @@
 import React from "react";
 import styles from "./Products.module.css";
-import { useNavigate } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { useSelector } from "react-redux";
+import scrollToSection from "../utils/scrollToSection";
 const Products = () => {
   const images = useSelector((state) => state.images.images);
-  const navigate = useNavigate();
 
   return (
     <div className={styles.productsPage}>
@@ -86,7 +85,7 @@ const Products = () => {
       {/* CTA */}
       <section className={styles.ctaSection}>
         <h2>Need Custom Packaging Solutions?</h2>
-        <button onClick={() => navigate("/contact-us")}>Request a Quote</button>
+        <button onClick={() => scrollToSection("contact")}>Request a Quote</button>
       </section>
     </div>
   );

@@ -1,13 +1,18 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
 import styles from "./Nav.module.css";
 import assets from "../assets/assets";
+import scrollToSection from "../utils/scrollToSection";
 
 const Nav = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef(null);
 
-  // 👇 Close menu when clicking outside
+  const handleNavClick = (event, sectionId) => {
+    event.preventDefault();
+    scrollToSection(sectionId);
+    setMenuOpen(false);
+  };
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -29,46 +34,58 @@ const Nav = () => {
   return (
     <header className={styles.navbar}>
       <div className={styles.container} ref={navRef}>
-        {/* LEFT SIDE */}
         <div className={styles.logo}>
-          <Link to="/">
-            <img src={assets.products.logo} alt="" />
-          </Link>
+          <a href="#home" onClick={(event) => handleNavClick(event, "home")}>
+            <img src={assets.products.logo} alt="Mani Das Industries logo" />
+          </a>
         </div>
 
-        {/* RIGHT SIDE */}
         <nav className={`${styles.navLinks} ${menuOpen ? styles.show : ""}`}>
-          <NavLink to="/" onClick={() => setMenuOpen(false)}>
+          <a href="#home" onClick={(event) => handleNavClick(event, "home")}>
             Home
-          </NavLink>
-          <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+          </a>
+          <a href="#about" onClick={(event) => handleNavClick(event, "about")}>
             About
-          </NavLink>
-          <NavLink to="/product" onClick={() => setMenuOpen(false)}>
+          </a>
+          <a
+            href="#products"
+            onClick={(event) => handleNavClick(event, "products")}
+          >
             Products
-          </NavLink>
-          <NavLink to="/infrastructure" onClick={() => setMenuOpen(false)}>
+          </a>
+          <a
+            href="#infrastructure"
+            onClick={(event) => handleNavClick(event, "infrastructure")}
+          >
             Infrastructure
-          </NavLink>
-          <NavLink to="/financial" onClick={() => setMenuOpen(false)}>
+          </a>
+          <a
+            href="#financial"
+            onClick={(event) => handleNavClick(event, "financial")}
+          >
             Financial
-          </NavLink>
-
-          <NavLink
-            to="/contact-us"
+          </a>
+          <a
+            href="#contact"
             className={styles.cta}
-            onClick={() => setMenuOpen(false)}
+            onClick={(event) => handleNavClick(event, "contact")}
           >
             Contact Us
-          </NavLink>
+          </a>
         </nav>
 
-        {/* HAMBURGER */}
         <div
           className={styles.hamburger}
           onClick={() => setMenuOpen(!menuOpen)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              setMenuOpen(!menuOpen);
+            }
+          }}
         >
-          ☰
+          ?
         </div>
       </div>
     </header>

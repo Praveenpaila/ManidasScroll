@@ -1,12 +1,16 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import styles from "./Footer.module.css";
+import scrollToSection from "../utils/scrollToSection";
 
 const Footer = () => {
+  const handleFooterClick = (event, sectionId) => {
+    event.preventDefault();
+    scrollToSection(sectionId);
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        {/* Company Info */}
         <div className={styles.section}>
           <h3>Mani Das Industries</h3>
           <p>
@@ -16,40 +20,58 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Quick Links */}
         <div className={styles.section}>
           <h4>Quick Links</h4>
           <ul>
             <li>
-              <Link to="/">Home</Link>
+              <a href="#home" onClick={(event) => handleFooterClick(event, "home")}>
+                Home
+              </a>
             </li>
             <li>
-              <Link to="/about">About</Link>
+              <a href="#about" onClick={(event) => handleFooterClick(event, "about")}>
+                About
+              </a>
             </li>
             <li>
-              <Link to="/products">Products</Link>
+              <a
+                href="#products"
+                onClick={(event) => handleFooterClick(event, "products")}
+              >
+                Products
+              </a>
             </li>
             <li>
-              <Link to="/infrastructure">Infrastructure</Link>
+              <a
+                href="#infrastructure"
+                onClick={(event) => handleFooterClick(event, "infrastructure")}
+              >
+                Infrastructure
+              </a>
             </li>
             <li>
-              <Link to="/contact-us">Contact</Link>
+              <a
+                href="#contact"
+                onClick={(event) => handleFooterClick(event, "contact")}
+              >
+                Contact
+              </a>
             </li>
           </ul>
         </div>
 
-        {/* Contact Info */}
         <div className={styles.section}>
           <h4>Contact Us</h4>
           <p>Plot No. 23, F-Block, Auto Nagar</p>
-          <p>Visakhapatnam – 530012</p>
+          <p>Visakhapatnam - 530012</p>
           <p>Phone: +91 9619923899</p>
           <p>Email: manidaspolyfilms@gmail.com</p>
         </div>
       </div>
 
       <div className={styles.bottom}>
-        © {new Date().getFullYear()} Mani Das Industries. All Rights Reserved.
+        Copyright {new Date().getFullYear()} Mani Das Industries. All Rights
+        Reserved.
       </div>
     </footer>
   );
